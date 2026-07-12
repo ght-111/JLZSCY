@@ -508,7 +508,7 @@
 
             <h3 class="font-bold text-lg mb-4 text-white bg-blue-600 px-4 py-2 rounded-xl">计量证书查询</h3>
 
-            <div id="qrCanvas" class="flex justify-center items-center" style="width:320px;height:320px;margin:0 auto;"></div>
+            <div id="qrCanvas" class="flex justify-center items-center" style="width:320px;height:320px;margin:0 auto;padding:12px;background:#fff;box-sizing:border-box;"></div>
 
             <div id="qrInfo" class="mt-4 text-left text-sm space-y-1 bg-blue-50 p-4 rounded-xl" style="font-family:SimSun,宋体,serif"></div>
 
@@ -632,7 +632,7 @@
         
 
         // 查询页基础URL - 省略 index.html 缩短二维码URL长度
-        const QUERY_BASE_URL = 'https://jlzs-888.github.io/JLZSCY/index.html';
+        const QUERY_BASE_URL = 'https://jlzs-888.github.io/JLZSCY/';
         const GH_OWNER = 'JLZS-888';
         const GH_REPO = 'JLZSCY';
         // GitHub Raw 地址（用于 index.html 查询端拉取数据）
@@ -1568,7 +1568,7 @@
             if (typeof QRCode === 'undefined') return alert('二维码库加载失败，请刷新页面重试');
             const modal = document.getElementById('qrModal');
             const canvas = document.getElementById('qrCanvas');
-            // 二维码只包含证书编号，极简
+            // 二维码用 ?id= 格式（缩短URL，提高扫码成功率）
             let certUrl = QUERY_BASE_URL + '?id=' + encodeURIComponent(cert.id);
             if (cert.unit === '深圳计量院' || cert.unit === 'S') certUrl += '&u=S';
             modal.classList.remove('hidden');
@@ -1577,11 +1577,11 @@
                 canvas.innerHTML = '';
                 new QRCode(canvas, {
                     text: certUrl,
-                    width: 320,
-                    height: 320,
+                    width: 296,
+                    height: 296,
                     colorDark: '#000000',
                     colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.L
+                    correctLevel: QRCode.CorrectLevel.H
                 });
                 const isJianDing = cert.reportType === '检定';
                 const resultLabel = isJianDing ? '检定结论' : '校准结论';
