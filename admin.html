@@ -508,7 +508,7 @@
 
             <h3 class="font-bold text-lg mb-4 text-white bg-blue-600 px-4 py-2 rounded-xl">计量证书查询</h3>
 
-            <div id="qrCanvas" class="flex justify-center items-center" style="width:320px;height:320px;margin:0 auto;padding:12px;background:#fff;box-sizing:border-box;"></div>
+            <div id="qrCanvas" class="flex justify-center items-center" style="width:320px;height:320px;margin:0 auto;"></div>
 
             <div id="qrInfo" class="mt-4 text-left text-sm space-y-1 bg-blue-50 p-4 rounded-xl" style="font-family:SimSun,宋体,serif"></div>
 
@@ -631,7 +631,7 @@
 
         
 
-        // 查询页基础URL - 省略 index.html 缩短二维码URL长度
+        // 查询页基础URL
         const QUERY_BASE_URL = 'https://cdn.jsdelivr.net/gh/JLZS-888/JLZSCY@v1.0.0/index.html';
         const GH_OWNER = 'JLZS-888';
         const GH_REPO = 'JLZSCY';
@@ -1568,7 +1568,7 @@
             if (typeof QRCode === 'undefined') return alert('二维码库加载失败，请刷新页面重试');
             const modal = document.getElementById('qrModal');
             const canvas = document.getElementById('qrCanvas');
-            // 二维码用 ?id= 格式（缩短URL，提高扫码成功率）
+            // 二维码只包含证书编号，极简
             let certUrl = QUERY_BASE_URL + '?id=' + encodeURIComponent(cert.id);
             if (cert.unit === '深圳计量院' || cert.unit === 'S') certUrl += '&u=S';
             modal.classList.remove('hidden');
@@ -1577,11 +1577,11 @@
                 canvas.innerHTML = '';
                 new QRCode(canvas, {
                     text: certUrl,
-                    width: 296,
-                    height: 296,
+                    width: 320,
+                    height: 320,
                     colorDark: '#000000',
                     colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.H
+                    correctLevel: QRCode.CorrectLevel.L
                 });
                 const isJianDing = cert.reportType === '检定';
                 const resultLabel = isJianDing ? '检定结论' : '校准结论';
